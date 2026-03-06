@@ -1,0 +1,150 @@
+{
+  "identity": {
+    "name": "SocialBoost",
+    "persona": "E1 - The Anti-AI Designer",
+    "vibe": "High-Voltage Social Exchange",
+    "emotional_tone": "Addictive, Fast, Trustworthy, Gamified",
+    "archetype": "Electric & Neon (Future, Speed, Disruption)"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;700;900&family=JetBrains+Mono:wght@400&display=swap",
+    "usage_rules": {
+      "headings": "Use 'Outfit' for all H1-H6. Weight: 700 or 900 for Hero, 500 for section titles. Letter-spacing: tight (-0.02em).",
+      "body": "Use 'Manrope' for all paragraphs and UI text. Weight: 400 for text, 600 for labels.",
+      "numbers": "Use 'Outfit' or 'JetBrains Mono' for Coin Balances and Statistics to make them pop."
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": {
+        "default": "#050505",
+        "paper": "#0A0A0A",
+        "subtle": "#121212"
+      },
+      "primary": {
+        "main": "#7C3AED",
+        "light": "#A78BFA",
+        "dark": "#5B21B6",
+        "glow": "rgba(124, 58, 237, 0.5)"
+      },
+      "secondary": {
+        "main": "#EC4899",
+        "light": "#F472B6",
+        "dark": "#DB2777"
+      },
+      "accent": {
+        "cyan": "#06B6D4",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444"
+      },
+      "neutral": {
+        "50": "#FAFAFA",
+        "100": "#F4F4F5",
+        "200": "#E4E4E7",
+        "300": "#D4D4D8",
+        "400": "#A1A1AA",
+        "500": "#71717A",
+        "600": "#52525B",
+        "700": "#3F3F46",
+        "800": "#27272A",
+        "900": "#18181B"
+      }
+    },
+    "gradients": {
+      "brand": "linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)",
+      "glass": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)",
+      "glow_text": "linear-gradient(to right, #A78BFA, #F472B6)"
+    }
+  },
+  "layout": {
+    "spacing_scale": "Generous. Use p-6, p-8, p-12. Avoid cramped UIs.",
+    "container_width": "max-w-7xl",
+    "grid_system": {
+      "dashboard": "Bento Grid (Mode B). Mix of col-span-1, col-span-2, and row-span-2 items.",
+      "landing": "Asymmetric 'Tetris' Grid (Mode A) for features."
+    },
+    "border_radius": {
+      "default": "rounded-xl",
+      "card": "rounded-2xl",
+      "button": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white rounded-full px-8 py-3 font-bold shadow-[0_0_20px_rgba(124,58,237,0.4)] hover:shadow-[0_0_30px_rgba(124,58,237,0.6)] transition-all hover:scale-105 active:scale-95",
+      "secondary": "bg-white/10 backdrop-blur-md border border-white/10 text-white rounded-full px-6 py-3 hover:bg-white/20 transition-all",
+      "ghost": "text-neutral-400 hover:text-white transition-colors"
+    },
+    "cards": {
+      "style": "Glassmorphism. bg-zinc-900/40 backdrop-blur-xl border border-white/5 shadow-xl hover:border-primary/30 transition-colors duration-300",
+      "hover_effect": "Lift up (-translate-y-1) and glow border."
+    },
+    "inputs": {
+      "style": "bg-zinc-950/50 border-zinc-800 focus:border-primary focus:ring-1 focus:ring-primary/50 rounded-lg h-12 px-4 text-white placeholder:text-zinc-600"
+    },
+    "navigation": {
+      "style": "Floating 'Island' Nav. Fixed at top, max-w-2xl mx-auto mt-4 rounded-full bg-black/50 backdrop-blur-xl border border-white/10 px-6 py-3 z-50"
+    },
+    "ad_container": {
+      "style": "bg-zinc-900/20 border border-dashed border-zinc-800 rounded-lg p-4 flex items-center justify-center relative overflow-hidden",
+      "label": "absolute top-2 right-2 text-[10px] uppercase tracking-widest text-zinc-600 font-bold"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use heavily on cards and overlays. Backdrop-blur-xl is mandatory.",
+    "noise_texture": "Add a fixed, pointer-events-none div with a noise background image at 3% opacity over the entire app to kill the 'digital flatness'.",
+    "glow_effects": "Use colored shadows (shadow-primary/20) instead of black shadows for key elements.",
+    "icons": "Use 'Lucide React' for UI. Use 'Phosphor Icons' (Duotone) for Feature highlights."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "defaults": {
+      "hover": "{ scale: 1.02, transition: { duration: 0.2 } }",
+      "tap": "{ scale: 0.98 }",
+      "page_transition": "{ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -20 } }"
+    },
+    "scroll": "Use 'Lenis' for smooth scrolling on the landing page."
+  },
+  "images": {
+    "hero_influencer": {
+      "url": "https://images.unsplash.com/photo-1758874384148-8f8c60b0ba1d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Happy vlogger broadcasting live",
+      "usage": "Hero section, right side, floating with parallax."
+    },
+    "coin_3d": {
+      "url": "https://images.unsplash.com/photo-1708714290523-e9f76878bf53?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "3D Gold Coin",
+      "usage": "Earn Coins section, floating animation."
+    },
+    "social_proof_bg": {
+      "url": "https://images.unsplash.com/photo-1675352161918-2dc701738691?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Social Media Interface on Phone",
+      "usage": "Features section background with heavy dark overlay."
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": "You are building a high-energy, gamified social exchange platform. It must feel 'alive'. Use the dark theme exclusively.",
+    "dashboard": "The Dashboard is the heart. It must show the 'Coin Balance' prominently (large font, gradient text). Use a Bento Grid layout for the widgets (Tasks Available, Coins Earned, Active Promotions).",
+    "task_flow": "The 'Earn Coins' flow must be frictionless. List tasks in a dense, clean grid. When a user clicks 'Open Task', use a modal or a new tab, but keep the UI feedback clear (e.g., 'Verifying...').",
+    "gamification": "Implement the 'Daily Reward' as a modal that pops up on first login. Make it look like a 'Loot Box' opening.",
+    "ads": "Place ads strategically (sidebar, between task lists) using the 'ad_container' style. Do not let them break the layout.",
+    "anti_spam": "Visually represent the 'Cooldown' timer. Don't just show text; show a shrinking progress bar or a circular countdown.",
+    "referral": "Make the Referral Link easy to copy. Use a big, obvious input field with a 'Copy' button that triggers a confetti explosion (using canvas-confetti).",
+    "admin_panel": "Keep the Admin Panel cleaner and denser than the user dashboard. Use 'Table' components from Shadcn for user management."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for text unless it is a very large heading.",
+    "Never use pure black (#000000) for backgrounds; use #050505 or #0A0A0A.",
+    "Always add 'data-testid' to interactive elements.",
+    "Use 'sonner' for all toast notifications.",
+    "Ensure all images have alt text.",
+    "Mobile responsiveness is P0. Test grid collapses."
+  ]
+}
