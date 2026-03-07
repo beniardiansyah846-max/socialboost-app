@@ -133,19 +133,32 @@ function EarnCoins() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] pb-12" data-testid="earn-coins-page">
+    <div className="min-h-screen bg-[#050505] pb-20 md:pb-12" data-testid="earn-coins-page">
       <Navbar user={user} />
       
-      <div className="max-w-7xl mx-auto px-6 pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <h1 className="text-4xl font-bold mb-2" style={{fontFamily: 'Outfit'}}>
-            Earn <span className="text-gradient">Coins</span>
-          </h1>
-          <p className="text-zinc-400">Complete tasks and get rewarded instantly</p>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="text-3xl sm:text-4xl font-bold" style={{fontFamily: 'Outfit'}}>
+              {t('earn.title')} <span className="text-gradient">{t('common.coins')}</span>
+            </h1>
+            
+            {/* Pull to Refresh Button */}
+            <button
+              onClick={handleRefresh}
+              disabled={refreshing}
+              className="flex items-center gap-2 px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 transition-all active:scale-95 min-h-[44px] min-w-[44px]"
+              data-testid="refresh-tasks-btn"
+            >
+              <RefreshCw className={`w-5 h-5 text-purple-400 ${refreshing ? 'animate-spin' : ''}`} />
+              <span className="text-sm hidden sm:inline">{t('common.refresh') || 'Refresh'}</span>
+            </button>
+          </div>
+          <p className="text-zinc-400 text-sm sm:text-base">{t('earn.subtitle')}</p>
         </motion.div>
 
         <Tabs defaultValue="all" onValueChange={setFilter} className="mb-8">
