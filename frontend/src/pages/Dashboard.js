@@ -69,10 +69,10 @@ function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] pb-12" data-testid="dashboard-page">
+    <div className="min-h-screen bg-[#050505] pb-20 md:pb-12" data-testid="dashboard-page">
       <Navbar user={user} />
       
-      <div className="max-w-7xl mx-auto px-6 pt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
