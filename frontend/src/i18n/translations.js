@@ -226,7 +226,8 @@ export const translations = {
       promotionCreated: "Promotion created! Pending admin approval.",
       rewardClaimed: "Daily reward claimed!",
       linkCopied: "Referral link copied!",
-      logoutSuccess: "Logged out successfully"
+      logoutSuccess: "Logged out successfully",
+      refreshed: "Refreshed!"
     }
   },
   
