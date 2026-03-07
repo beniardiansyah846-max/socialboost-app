@@ -213,10 +213,12 @@ function Dashboard() {
         </motion.div>
 
         <div className="mt-8 glass-card rounded-xl p-4 border-dashed border-zinc-700 bg-zinc-900/20 text-center" data-testid="ad-container-dashboard">
-          <span className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Advertisement</span>
-          <div className="text-zinc-600 py-8">Ad Space</div>
+          <span className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">{t('common.advertisement')}</span>
+          <div className="text-zinc-600 py-8">{t('common.adSpace')}</div>
         </div>
       </div>
+
+      <BottomNav />
 
       {showDailyReward && (
         <DailyRewardModal
