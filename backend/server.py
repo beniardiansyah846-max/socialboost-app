@@ -293,38 +293,38 @@ async def complete_task(task_id: str, request: Request):
             )
     
     completion_doc = {
-        \"completion_id\": f\"comp_{uuid.uuid4().hex[:12]}\",
-        \"task_id\": task_id,
-        \"user_id\": user[\"user_id\"],
-        \"completed_at\": datetime.now(timezone.utc)
+        "completion_id": f"comp_{uuid.uuid4().hex[:12]}",
+        "task_id": task_id,
+        "user_id": user["user_id"],
+        "completed_at": datetime.now(timezone.utc)
     }
     await db.task_completions.insert_one(completion_doc)
     
     await db.tasks.update_one(
-        {\"task_id\": task_id},
-        {\"$inc\": {\"total_completions\": 1}}
+        {"task_id": task_id},
+        {"$inc": {"total_completions": 1}}
     )
     
-    coin_reward = task[\"coin_reward\"]
+    coin_reward = task["coin_reward"]
     await db.users.update_one(
-        {\"user_id\": user[\"user_id\"]},
-        {\"$inc\": {\"coins\": coin_reward, \"tasks_completed\": 1}}
+        {"user_id": user["user_id"]},
+        {"$inc": {"coins": coin_reward, "tasks_completed": 1}}
     )
     
-    if user.get(\"referred_by\"):
-        referrer = await db.users.find_one({\"referral_code\": user[\"referred_by\"]}, {\"_id\": 0})
+    if user.get("referred_by"):
+        referrer = await db.users.find_one({"referral_code": user["referred_by"]}, {"_id": 0})
         if referrer:
             await db.users.update_one(
-                {\"user_id\": referrer[\"user_id\"]},
-                {\"$inc\": {\"coins\": 5}}
+                {"user_id": referrer["user_id"]},
+                {"$inc": {"coins": 5}}
             )
             
             await db.referrals.update_one(
-                {\"referrer_id\": referrer[\"user_id\"], \"referred_id\": user[\"user_id\"]},
-                {\"$inc\": {\"coins_earned\": 5}}
+                {"referrer_id": referrer["user_id"], "referred_id": user["user_id"]},
+                {"$inc": {"coins_earned": 5}}
             )
     
-    return {\"coins_earned\": coin_reward, \"total_coins\": user[\"coins\"] + coin_reward}
+    return {"coins_earned": coin_reward, "total_coins": user["coins"] + coin_reward}
 
 @api_router.post(\"/promotions\")
 async def create_promotion(promotion_data: PromotionCreate, request: Request):
