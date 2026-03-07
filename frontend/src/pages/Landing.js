@@ -45,34 +45,34 @@ function Landing() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6" style={{fontFamily: 'Outfit'}}>
-              Grow Your Social Media
-              <span className="block text-gradient mt-2">The Smart Way</span>
+              {t('landing.title')}
+              <span className="block text-gradient mt-2">{t('landing.subtitle')}</span>
             </h1>
             <p className="text-lg text-zinc-400 mb-8 leading-relaxed">
-              Exchange engagement with real users. Complete tasks, earn coins, and promote your own social media accounts on YouTube, TikTok, and Facebook.
+              {t('landing.description')}
             </p>
             <div className="flex gap-4">
               <Link to="/register">
                 <Button className="btn-primary text-lg px-10 py-6" data-testid="hero-get-started-btn">
-                  Start Earning Now
+                  {t('landing.startEarning')}
                 </Button>
               </Link>
               <Button variant="outline" className="text-lg px-8 py-6 bg-white/10 border-white/10 hover:bg-white/20" data-testid="hero-learn-more-btn">
-                Learn More
+                {t('landing.learnMore')}
               </Button>
             </div>
             <div className="flex gap-8 mt-12">
               <div>
                 <div className="text-3xl font-bold text-gradient" style={{fontFamily: 'Outfit'}}>50K+</div>
-                <div className="text-sm text-zinc-500">Active Users</div>
+                <div className="text-sm text-zinc-500">{t('landing.activeUsers')}</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-gradient" style={{fontFamily: 'Outfit'}}>2M+</div>
-                <div className="text-sm text-zinc-500">Tasks Completed</div>
+                <div className="text-sm text-zinc-500">{t('landing.tasksCompleted')}</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-gradient" style={{fontFamily: 'Outfit'}}>100%</div>
-                <div className="text-sm text-zinc-500">Real Users</div>
+                <div className="text-sm text-zinc-500">{t('landing.realUsers')}</div>
               </div>
             </div>
           </motion.div>
