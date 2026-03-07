@@ -458,7 +458,8 @@ export const translations = {
       promotionCreated: "Promosi dibuat! Menunggu persetujuan admin.",
       rewardClaimed: "Reward harian berhasil diklaim!",
       linkCopied: "Link referral berhasil disalin!",
-      logoutSuccess: "Berhasil keluar"
+      logoutSuccess: "Berhasil keluar",
+      refreshed: "Direfresh!"
     }
   }
 };
