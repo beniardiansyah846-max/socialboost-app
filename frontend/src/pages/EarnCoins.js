@@ -17,6 +17,7 @@ function EarnCoins() {
   const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  const [showAdModal, setShowAdModal] = useState(false);
 
   useEffect(() => {
     fetchUser();
