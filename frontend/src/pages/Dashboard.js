@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Coins, TrendingUp, CheckCircle, Users, Calendar, Award } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import BottomNav from '@/components/BottomNav';
 import DailyRewardModal from '@/components/DailyRewardModal';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
