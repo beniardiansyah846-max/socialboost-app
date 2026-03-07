@@ -270,11 +270,14 @@ function EarnCoins() {
           )}
         </div>
 
-        <div className="mt-8 glass-card rounded-xl p-4 border-dashed border-zinc-700 bg-zinc-900/20 text-center" data-testid="ad-container-earn">
-          <span className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">Advertisement</span>
-          <div className="text-zinc-600 py-8">Ad Space</div>
+        <div className="mt-6 sm:mt-8 glass-card rounded-xl p-4 border-dashed border-zinc-700 bg-zinc-900/20 text-center" data-testid="ad-container-earn">
+          <span className="text-[10px] uppercase tracking-widest text-zinc-600 font-bold">{t('common.advertisement')}</span>
+          <div className="text-zinc-600 py-8">{t('common.adSpace')}</div>
         </div>
       </div>
+
+      {/* Bottom Navigation for Mobile */}
+      <BottomNav />
 
       {/* Ad Modal - shown after completing task */}
       <AdModal 
