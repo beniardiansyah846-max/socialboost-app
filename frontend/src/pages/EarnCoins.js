@@ -161,12 +161,12 @@ function EarnCoins() {
           <p className="text-zinc-400 text-sm sm:text-base">{t('earn.subtitle')}</p>
         </motion.div>
 
-        <Tabs defaultValue="all" onValueChange={setFilter} className="mb-8">
-          <TabsList className="bg-zinc-900/40 border border-white/5">
-            <TabsTrigger value="all" data-testid="filter-all-tab">All Platforms</TabsTrigger>
-            <TabsTrigger value="youtube" data-testid="filter-youtube-tab">YouTube</TabsTrigger>
-            <TabsTrigger value="tiktok" data-testid="filter-tiktok-tab">TikTok</TabsTrigger>
-            <TabsTrigger value="facebook" data-testid="filter-facebook-tab">Facebook</TabsTrigger>
+        <Tabs defaultValue="all" onValueChange={setFilter} className="mb-6 sm:mb-8">
+          <TabsList className="bg-zinc-900/40 border border-white/5 w-full justify-start overflow-x-auto">
+            <TabsTrigger value="all" className="min-h-[44px]" data-testid="filter-all-tab">{t('earn.allPlatforms')}</TabsTrigger>
+            <TabsTrigger value="youtube" className="min-h-[44px]" data-testid="filter-youtube-tab">{t('earn.youtube')}</TabsTrigger>
+            <TabsTrigger value="tiktok" className="min-h-[44px]" data-testid="filter-tiktok-tab">{t('earn.tiktok')}</TabsTrigger>
+            <TabsTrigger value="facebook" className="min-h-[44px]" data-testid="filter-facebook-tab">{t('earn.facebook')}</TabsTrigger>
           </TabsList>
         </Tabs>
 
