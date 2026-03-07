@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Youtube, Heart, MessageCircle, Users, TrendingUp, Gift, Award, Zap } from 'lucide-react';
+import { Youtube, Heart, MessageCircle, Users, TrendingUp, Gift, Award, Zap, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 function Landing() {
   return (
