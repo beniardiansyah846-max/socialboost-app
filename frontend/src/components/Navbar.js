@@ -66,6 +66,17 @@ function Navbar({ user }) {
           </div>
 
           <div className="flex items-center gap-4">
+            {/* Language Switcher */}
+            <button
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 transition-all border border-white/10"
+              data-testid="language-switcher"
+              title={language === 'en' ? 'Switch to Indonesian' : 'Ganti ke English'}
+            >
+              <Globe className="w-4 h-4 text-purple-400" />
+              <span className="text-sm font-semibold uppercase">{language}</span>
+            </button>
+
             <div className="flex items-center gap-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-full px-4 py-2" data-testid="coin-balance-display">
               <Coins className="w-5 h-5 text-yellow-400 coin-pulse" />
               <span className="font-bold" style={{fontFamily: 'JetBrains Mono'}}>{user?.coins || 0}</span>
