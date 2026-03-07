@@ -57,6 +57,15 @@ function EarnCoins() {
     }
   };
 
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await Promise.all([fetchUser(), fetchTasks()]);
+    setTimeout(() => {
+      setRefreshing(false);
+      toast.success(t('toast.refreshed') || 'Refreshed!');
+    }, 500);
+  };
+
   const handleOpenTask = (url) => {
     window.open(url, '_blank');
   };
