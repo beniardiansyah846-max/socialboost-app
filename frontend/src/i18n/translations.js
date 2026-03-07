@@ -442,7 +442,9 @@ export const translations = {
       cancel: "Batal",
       confirm: "Konfirmasi",
       continue: "Lanjutkan",
-      close: "Tutup"
+      close: "Tutup",
+      refresh: "Refresh",
+      completed: "Selesai"
     },
     
     // Toasts
