@@ -17,6 +17,7 @@ function Dashboard() {
   const [stats, setStats] = useState(null);
   const [showDailyReward, setShowDailyReward] = useState(false);
   const [tasks, setTasks] = useState([]);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetchUserData();
