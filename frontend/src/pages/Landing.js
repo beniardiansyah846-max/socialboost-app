@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 function Landing() {
+  const { language, toggleLanguage, t } = useLanguage();
+
   return (
     <div className="min-h-screen bg-[#050505] text-white overflow-hidden">
       <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-2xl w-full mx-auto px-6">
@@ -13,12 +15,21 @@ function Landing() {
             <Zap className="w-6 h-6 text-[#7C3AED]" />
             <span className="font-bold text-xl" style={{fontFamily: 'Outfit'}}>SocialBoost</span>
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-center">
+            <button
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 transition-all"
+              data-testid="landing-language-switcher"
+              title={language === 'en' ? 'Switch to Indonesian' : 'Ganti ke English'}
+            >
+              <Globe className="w-4 h-4 text-purple-400" />
+              <span className="text-sm font-semibold uppercase">{language}</span>
+            </button>
             <Link to="/login">
-              <Button variant="ghost" className="text-white hover:text-white/80" data-testid="nav-login-btn">Login</Button>
+              <Button variant="ghost" className="text-white hover:text-white/80" data-testid="nav-login-btn">{t('nav.login')}</Button>
             </Link>
             <Link to="/register">
-              <Button className="btn-primary" data-testid="nav-register-btn">Get Started</Button>
+              <Button className="btn-primary" data-testid="nav-register-btn">{t('nav.getStarted')}</Button>
             </Link>
           </div>
         </div>
