@@ -105,7 +105,11 @@ async def register(user_data: UserRegister, response: Response):
         path="/"
     )
     
-    del user_doc["password"]
+    # Remove password and _id fields before returning
+    if "password" in user_doc:
+        del user_doc["password"]
+    if "_id" in user_doc:
+        del user_doc["_id"]
     return user_doc
 
 @api_router.post("/auth/login")
