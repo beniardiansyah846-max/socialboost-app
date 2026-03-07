@@ -210,7 +210,9 @@ export const translations = {
       cancel: "Cancel",
       confirm: "Confirm",
       continue: "Continue",
-      close: "Close"
+      close: "Close",
+      refresh: "Refresh",
+      completed: "Completed"
     },
     
     // Toasts
