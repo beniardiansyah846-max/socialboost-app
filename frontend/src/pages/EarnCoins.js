@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import { toast } from 'sonner';
-import { Coins, ExternalLink, Clock, Youtube, Music, ThumbsUp } from 'lucide-react';
+import { Coins, ExternalLink, Clock, Youtube, Music, ThumbsUp, RefreshCw } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import BottomNav from '@/components/BottomNav';
 import AdModal from '@/components/AdModal';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
