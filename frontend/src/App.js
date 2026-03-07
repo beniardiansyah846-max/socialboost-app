@@ -44,12 +44,14 @@ function AppRouter() {
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <AppRouter />
-      </BrowserRouter>
-      <Toaster />
-    </div>
+    <LanguageProvider>
+      <div className="App">
+        <BrowserRouter>
+          <AppRouter />
+        </BrowserRouter>
+        <Toaster />
+      </div>
+    </LanguageProvider>
   );
 }
 
