@@ -47,11 +47,26 @@ function AppRouter() {
 }
 
 function App() {
+  useEffect(() => {
+    // Register service worker
+    registerServiceWorker();
+    
+    // Capture install prompt
+    captureInstallPrompt();
+    
+    // Log PWA status
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      console.log('Running as installed PWA');
+    }
+  }, []);
+
   return (
     <LanguageProvider>
       <div className="App">
         <BrowserRouter>
           <AppRouter />
+          <InstallPrompt />
+          <NotificationPrompt />
         </BrowserRouter>
         <Toaster />
       </div>
