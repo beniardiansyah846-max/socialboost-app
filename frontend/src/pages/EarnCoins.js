@@ -187,11 +187,11 @@ function EarnCoins() {
           </motion.div>
         )}
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {tasks.length === 0 ? (
             <div className="col-span-full text-center py-20">
               <Coins className="w-16 h-16 text-zinc-600 mx-auto mb-4" />
-              <p className="text-zinc-500">No tasks available. Check back later!</p>
+              <p className="text-zinc-500">{t('dashboard.noTasks')}</p>
             </div>
           ) : (
             tasks.map((task, idx) => (
@@ -200,30 +200,30 @@ function EarnCoins() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
-                className="task-card glass-card rounded-2xl p-6 hover:border-purple-500/30"
+                className="task-card glass-card rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:border-purple-500/30"
                 data-testid={`task-card-${task.task_id}`}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${getPlatformColor(task.platform)} flex items-center justify-center`}>
+                <div className="flex items-center justify-between mb-3 sm:mb-4">
+                  <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br ${getPlatformColor(task.platform)} flex items-center justify-center`}>
                     {getPlatformIcon(task.platform)}
                   </div>
-                  <div className="flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 rounded-full px-3 py-1">
-                    <Coins className="w-4 h-4 text-yellow-400" />
-                    <span className="font-bold text-yellow-300">{task.coin_reward}</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2 bg-yellow-500/10 border border-yellow-500/30 rounded-full px-2.5 sm:px-3 py-1">
+                    <Coins className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-400" />
+                    <span className="font-bold text-yellow-300 text-sm sm:text-base">{task.coin_reward}</span>
                   </div>
                 </div>
 
-                <h3 className="font-bold text-lg mb-2 capitalize" style={{fontFamily: 'Outfit'}}>
+                <h3 className="font-bold text-base sm:text-lg mb-1.5 sm:mb-2 capitalize" style={{fontFamily: 'Outfit'}}>
                   {task.action_type} on {task.platform}
                 </h3>
 
-                <div className="text-sm text-zinc-400 mb-4">
-                  {task.total_completions}/{task.max_completions} completed
+                <div className="text-xs sm:text-sm text-zinc-400 mb-3 sm:mb-4">
+                  {task.total_completions}/{task.max_completions} {t('dashboard.completed')}
                 </div>
 
-                <div className="w-full bg-zinc-800 rounded-full h-2 mb-4">
+                <div className="w-full bg-zinc-800 rounded-full h-1.5 sm:h-2 mb-3 sm:mb-4">
                   <div
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all"
+                    className="bg-gradient-to-r from-purple-500 to-pink-500 h-1.5 sm:h-2 rounded-full transition-all"
                     style={{ width: `${(task.total_completions / task.max_completions) * 100}%` }}
                   />
                 </div>
@@ -231,37 +231,37 @@ function EarnCoins() {
                 {task.is_completed ? (
                   <Button
                     disabled
-                    className="w-full bg-green-500/20 text-green-300 border border-green-500/30"
+                    className="w-full bg-green-500/20 text-green-300 border border-green-500/30 min-h-[44px]"
                     data-testid={`task-completed-${task.task_id}`}
                   >
-                    ✓ Completed
+                    ✓ {t('common.completed') || 'Completed'}
                   </Button>
                 ) : !task.can_complete ? (
                   <Button
                     disabled
-                    className="w-full bg-zinc-800 text-zinc-500"
+                    className="w-full bg-zinc-800 text-zinc-500 min-h-[44px]"
                     data-testid={`task-full-${task.task_id}`}
                   >
-                    Task Full
+                    {t('earn.taskFull')}
                   </Button>
                 ) : (
                   <div className="space-y-2">
                     <Button
                       onClick={() => handleOpenTask(task.target_url)}
                       variant="outline"
-                      className="w-full bg-white/5 border-white/10 hover:bg-white/10"
+                      className="w-full bg-white/5 border-white/10 hover:bg-white/10 min-h-[44px]"
                       data-testid={`open-task-${task.task_id}`}
                     >
                       <ExternalLink className="w-4 h-4 mr-2" />
-                      Open Task
+                      {t('earn.openTask')}
                     </Button>
                     <Button
                       onClick={() => handleCompleteTask(task.task_id, task.coin_reward)}
-                      className="w-full btn-primary"
+                      className="w-full btn-primary min-h-[44px]"
                       disabled={loading || cooldown > 0}
                       data-testid={`complete-task-${task.task_id}`}
                     >
-                      {loading ? 'Verifying...' : 'Task Completed'}
+                      {loading ? t('earn.verifying') : t('earn.taskCompleted')}
                     </Button>
                   </div>
                 )}
