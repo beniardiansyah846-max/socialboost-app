@@ -22,13 +22,13 @@ function Navbar({ user }) {
   ];
 
   if (user?.is_admin) {
-    navItems.push({ path: '/admin', icon: Shield, label: 'Admin' });
+    navItems.push({ path: '/admin', icon: Shield, label: t('nav.admin') });
   }
 
   const handleLogout = async () => {
     try {
       await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
-      toast.success('Logged out successfully');
+      toast.success(t('toast.logoutSuccess'));
       navigate('/login');
     } catch (error) {
       toast.error('Logout failed');
