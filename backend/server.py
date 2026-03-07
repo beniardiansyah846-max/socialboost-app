@@ -275,12 +275,13 @@ async def complete_task(task_id: str, request: Request):
     last_completion = await db.task_completions.find_one(
         {"user_id": user["user_id"]},
         {"_id": 0},
-        sort=[(\"completed_at\", -1)]
+        sort=[("completed_at", -1)]
     )
     
     if last_completion:
-        last_time = last_completion[\"completed_at\"]
-        if isinstance(last_time, str):\n            last_time = datetime.fromisoformat(last_time)
+        last_time = last_completion["completed_at"]
+        if isinstance(last_time, str):
+            last_time = datetime.fromisoformat(last_time)
         if last_time.tzinfo is None:
             last_time = last_time.replace(tzinfo=timezone.utc)
         
