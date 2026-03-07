@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Coins, TrendingUp, Award, Users, UserCircle, Shield, LogOut, Zap } from 'lucide-react';
+import { Home, Coins, TrendingUp, Award, Users, UserCircle, Shield, LogOut, Zap, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 import axios from 'axios';
 import { toast } from 'sonner';
 
