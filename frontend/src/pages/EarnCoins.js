@@ -4,6 +4,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { Coins, ExternalLink, Clock, Youtube, Music, ThumbsUp } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import AdModal from '@/components/AdModal';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
