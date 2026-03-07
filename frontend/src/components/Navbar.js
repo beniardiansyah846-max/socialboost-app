@@ -13,6 +13,7 @@ function Navbar({ user }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { path: '/dashboard', icon: Home, label: t('nav.dashboard') },
