@@ -20,6 +20,8 @@ function EarnCoins() {
   const [loading, setLoading] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [showAdModal, setShowAdModal] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     fetchUser();
