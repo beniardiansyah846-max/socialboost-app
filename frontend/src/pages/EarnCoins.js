@@ -75,6 +75,11 @@ function EarnCoins() {
       setUser({ ...user, coins: response.data.total_coins });
       setCooldown(10);
       fetchTasks();
+      
+      // Show ad modal after 1.5 seconds
+      setTimeout(() => {
+        setShowAdModal(true);
+      }, 1500);
     } catch (error) {
       const message = error.response?.data?.detail || 'Failed to complete task';
       toast.error(message);
