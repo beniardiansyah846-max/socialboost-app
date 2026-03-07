@@ -249,6 +249,13 @@ function EarnCoins() {
           <div className="text-zinc-600 py-8">Ad Space</div>
         </div>
       </div>
+
+      {/* Ad Modal - shown after completing task */}
+      <AdModal 
+        isOpen={showAdModal} 
+        onClose={() => setShowAdModal(false)}
+        delayMs={0}
+      />
     </div>
   );
 }
