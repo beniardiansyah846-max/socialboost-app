@@ -3,8 +3,26 @@
   position: relative;
 }
 
+/* Safe area for iPhone notch/home indicator */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 .scroll-smooth {
   scroll-behavior: smooth;
+}
+
+/* Active/tap feedback */
+.active\\:scale-95:active {
+  transform: scale(0.95);
 }
 
 .platform-icon {
@@ -35,4 +53,18 @@
 .task-card:hover {
   transform: translateY(-4px);
   border-color: rgba(124, 58, 237, 0.3);
+}
+
+/* Pull to refresh animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }
