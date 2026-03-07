@@ -11,13 +11,14 @@ const API = `${BACKEND_URL}/api`;
 function Navbar({ user }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { language, toggleLanguage, t } = useLanguage();
 
   const navItems = [
-    { path: '/dashboard', icon: Home, label: 'Dashboard' },
-    { path: '/earn', icon: Coins, label: 'Earn Coins' },
-    { path: '/promote', icon: TrendingUp, label: 'Promote' },
-    { path: '/leaderboard', icon: Award, label: 'Leaderboard' },
-    { path: '/referrals', icon: Users, label: 'Referrals' },
+    { path: '/dashboard', icon: Home, label: t('nav.dashboard') },
+    { path: '/earn', icon: Coins, label: t('nav.earnCoins') },
+    { path: '/promote', icon: TrendingUp, label: t('nav.promote') },
+    { path: '/leaderboard', icon: Award, label: t('nav.leaderboard') },
+    { path: '/referrals', icon: Users, label: t('nav.referrals') },
   ];
 
   if (user?.is_admin) {
