@@ -289,7 +289,7 @@ async def complete_task(task_id: str, request: Request):
         if time_diff < TASK_COOLDOWN_SECONDS:
             raise HTTPException(
                 status_code=429,
-                detail=f\"Please wait {int(TASK_COOLDOWN_SECONDS - time_diff)} seconds\"
+                detail=f"Please wait {int(TASK_COOLDOWN_SECONDS - time_diff)} seconds"
             )
     
     completion_doc = {
