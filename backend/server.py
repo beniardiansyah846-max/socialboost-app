@@ -468,18 +468,27 @@ async def get_referral_stats(request: Request):
     
     referrals = await db.referrals.find({"referrer_id": user["user_id"]}, {"_id": 0}).to_list(100)
     
-    referred_users = []
-    for ref in referrals:
-        referred_user = await db.users.find_one(
-            {"user_id": ref["referred_id"]},
-            {"_id": 0, "name": 1, "picture": 1, "tasks_completed": 1}
+    # Optimize: Batch query instead of N+1
+    referred_ids = [ref["referred_id"] for ref in referrals]
+    
+    if referred_ids:
+        users_cursor = db.users.find(
+            {"user_id": {"$in": referred_ids}},
+            {"_id": 0, "user_id": 1, "name": 1, "picture": 1, "tasks_completed": 1}
         )
-        if referred_user:
-            referred_users.append({
-                **referred_user,
-                "coins_earned": ref["coins_earned"],
-                "joined_at": ref["created_at"]
-            })
+        users_list = await users_cursor.to_list(100)
+        users_map = {u["user_id"]: u for u in users_list}
+        
+        referred_users = []
+        for ref in referrals:
+            if ref["referred_id"] in users_map:
+                referred_users.append({
+                    **users_map[ref["referred_id"]],
+                    "coins_earned": ref["coins_earned"],
+                    "joined_at": ref["created_at"]
+                })
+    else:
+        referred_users = []
     
     total_referrals = len(referrals)
     total_coins_earned = sum(ref["coins_earned"] for ref in referrals)
